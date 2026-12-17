@@ -40,23 +40,36 @@ video{max-height:72svh;object-fit:contain;background:#09141d}
 @media(max-width:420px){nav{gap:0;justify-content:space-between;font-size:clamp(10px,3vw,13px)}#lang{padding:5px 6px}}
 @media(max-height:480px){header .brand{display:none}header{padding:6px 3vw}html{scroll-padding-top:60px}}
 
-#motion{min-width:40px;padding:7px 10px;line-height:1.6}
-#motion span{font:700 15px Arial}
+
+
 .orbit,.orbit .alien{animation-duration:10s;animation-name:drift}
 @keyframes drift{50%{translate:0 -5px}}
 #suit{transition:transform 1.2s ease-in-out}
 main:before{animation:none}
 .lane img{transition:opacity .5s}
-html.paused *,html.paused *:before{animation-play-state:paused!important;transition:none!important}
-html.paused{scroll-behavior:auto}
-@media(max-width:540px){header{padding-inline:2vw}nav{gap:0;justify-content:space-between;font-size:clamp(10px,2.85vw,13px)}#motion{min-width:30px;padding:4px 6px}#lang{padding:4px 6px}}
+
+
+@media(max-width:540px){header{padding-inline:2vw}nav{gap:0;justify-content:space-between;font-size:clamp(10px,2.85vw,13px)}#lang{padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+video{aspect-ratio:1600/1024}
+video::cue{background:#0b1f2ded;color:white;font-family:Arial,sans-serif;font-weight:bold}
+#track{height:185vh}
+.lane canvas{width:clamp(66px,11vw,122px);height:auto;max-height:35%;translate:-50% -50%;image-rendering:pixelated}
+.lane img{width:clamp(38px,6vw,70px);translate:-50% -50%;left:74%;top:22%;transition:none}
+.lane .reward{display:none;color:#94ffb7;text-shadow:0 3px 12px #03281f}
+.lane.caught .reward{display:block}
+.lane.caught .prompt{display:none}
+.lane.caught img{opacity:0;transform:scale(0)}
+.lane span{font-size:clamp(18px,4vw,54px)}
+.lane .reward:lang(ar),.lane .prompt:lang(ar){font-family:Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){#track{display:none}}
 </style>
-<body id="top"><header><a class="brand" href="#top"><strong dir="ltr">↑ GRAVITY FLIP ↓ &nbsp; / &nbsp; GROUP 2</strong></a><nav><a href="#demo" data-ar="شاهد اللعبة">Gameplay</a><a href="#guide" data-ar="طريقة اللعب">How to play</a><a href="#team" data-ar="الفريق">Team</a><a href="#get" data-ar="التحميل">Downloads</a><button id="motion" aria-label="Pause motion"><span aria-hidden="true">Ⅱ</span></button><button id="lang" data-ar="English">العربية</button></nav></header><main>
+<body id="top"><header><a class="brand" href="#top"><strong dir="ltr">↑ GRAVITY FLIP ↓ &nbsp; / &nbsp; GROUP 2</strong></a><nav><a href="#demo" data-ar="شاهد اللعبة">Gameplay</a><a href="#guide" data-ar="طريقة اللعب">How to play</a><a href="#team" data-ar="الفريق">Team</a><a href="#get" data-ar="التحميل">Downloads</a><button id="lang" data-ar="English">العربية</button></nav></header><main>
 <section class="hero"><div><small data-ar="لعبة منصات فضائية • ٣ مراحل">SPACE PLATFORMER &nbsp; / &nbsp; 03 LEVELS</small><h1>GRAVITY<br><b>FLIP</b></h1><p data-ar="اقلب الجاذبية وامشِ على السقف. اجمع الكائنات الفضائية وتفادَ الأشواك حتى تصل إلى السهم الأخضر.">Walk on the ceiling. Scoop up aliens. Dodge the spikes and make it to the green arrow with a heart to spare.</p><div class="row"><a class="cta" href="#get" data-ar="تحميل اللعبة ↓">Download game ↓</a><button id="flip" data-ar="اقلب الجاذبية ↕ S">Flip gravity ↕ S</button></div></div>
 <div class="stage"><div class="orbit"><canvas id="suit" width="600" height="832"></canvas><img class="alien" src="alien_head_icon.png" alt=""><img class="alien other" src="alien_head_icon.png" alt=""></div><div class="row" id="colors"><span data-ar="اختر بدلتك">Pick your suit</span></div></div></section></main>
-<section id="demo"><small data-ar="لقطات من اللعبة • فردي وسباق ثنائي">GAMEPLAY / SOLO + MULTIPLAYER</small><h2 data-ar="شاهد السباق حتى النهاية">Race to the finish.</h2><video controls playsinline muted loop preload="metadata" poster="race.jpg" src="GravityFlip.mp4"></video><p data-ar="اجمع الكائنات الفضائية واقلب الجاذبية لتتفادى الأشواك والسائل الأخضر. من سيفوز بالجولة؟">Collect aliens and flip gravity to dodge spikes and green liquid. Who wins the two-player race?</p></section>
-<div id="track" aria-hidden="true"><div class="lane"><span data-ar="مرّر لقلب الجاذبية">SCROLL TO FLIP</span><canvas width="150" height="208"></canvas><img src="alien_head_icon.png" alt=""></div></div><section id="guide"><small data-ar="٠١ / التدريب">01 / TRAINING</small><h2 data-ar="السقف تحت قدميك">The ceiling is your floor.</h2>
+<section id="demo"><small data-ar="لقطات من اللعبة • فردي وسباق ثنائي">GAMEPLAY / SOLO + MULTIPLAYER</small><h2 data-ar="شاهد السباق حتى النهاية">Race to the finish.</h2><video controls playsinline muted loop preload="metadata" poster="reel-cover.jpg" src="GravityFlip-Reel.mp4"><track kind="subtitles" srclang="ar" label="العربية" src="demo-ar.vtt"></video><p data-ar="اجمع الكائنات الفضائية واقلب الجاذبية لتتفادى الأشواك والسائل الأخضر. من سيفوز بالجولة؟">Collect aliens and flip gravity to dodge spikes and green liquid. Who wins the two-player race?</p></section>
+<div id="track" aria-hidden="true"><div class="lane"><span class="reward" data-ar="جمعت كائنًا فضائيًا!">ALIEN +1</span><span class="prompt" data-ar="مرّر لقلب الجاذبية">SCROLL TO FLIP</span><canvas width="150" height="208"></canvas><img src="alien_head_icon.png" alt=""></div></div><section id="guide"><small data-ar="٠١ / التدريب">01 / TRAINING</small><h2 data-ar="السقف تحت قدميك">The ceiling is your floor.</h2>
 <article><div dir="ltr"><kbd>A</kbd><kbd>D</kbd> <span data-ar="الحركة">Move</span><br><kbd>W</kbd> / <kbd>Space</kbd> <span data-ar="القفز">Jump</span><br><kbd>S</kbd> <span data-ar="قلب الجاذبية">Flip gravity</span><br><kbd>Esc</kbd> <span data-ar="إيقاف مؤقت">Pause</span></div><p data-ar="يمكنك قلب الجاذبية فقط عند الوقوف على الأرض أو السقف. تأكد من مكان هبوطك واحذر السائل الأخضر والمنصات التي تختفي.">Flip only when your boots touch the floor or ceiling. Check your landing first. Watch for green liquid and platforms that disappear.</p></article>
 <article><img src="alien_head_icon.png" alt=""><p data-ar="ابدأ كل مرحلة بثلاثة قلوب. افتح المراحل بالتتابع وسيُحفظ تقدّمك تلقائيًا. للسباق، افتح نافذتين على الجهاز نفسه وأنشئ غرفة في الأولى وأدخل رمزها في الثانية.">Start each level with three hearts. Clear all three in order, with unlocks saved automatically. To race, run two windows on the same computer. Host in one and enter the room code in the other.</p></article>
 <article><img src="robot.png" alt=""><p data-ar="تحتاج إلى تلميح؟ اضغط زر الذكاء الاصطناعي واسأل أسترو بالإنجليزية. يعمل المساعد النصي محليًا. يتطلب الإدخال الصوتي إعدادًا منفصلًا على ويندوز.">Stuck? Tap AI and ask Astro in English. Text hints run locally. Voice input requires separate setup on Windows.</p></article></section>
@@ -77,70 +90,57 @@ function draw(canvas,color,i){
  ctx.imageSmoothingEnabled=false
  ctx.clearRect(0,0,150,208);ctx.drawImage(im,x,y,w,h,Math.round((150-w)/2),208-h,w,h)
 }
-let target=0,raf=0,previous=0,step=0,stepTime=0,paused=motion.matches
-try{paused=paused||localStorage.getItem('gf-pause')==='yes'}catch{}
+const lane=$('.lane'),track=$('#track'),hero=$('#suit'),clip=$('video')
+let phase=0,stamp=0,walkingUntil=0,runnerStep=0,heroVisible=true
 function stills(){
- draw($('#suit'),picked,0)
+ draw(hero,picked,motion.matches?0:20+phase)
  document.querySelectorAll('.crew canvas').forEach(c=>draw(c,c.dataset.color,0))
- draw(runner,picked,20+step)
+ draw(runner,picked,20+runnerStep)
 }
-function renderLane(){
- const u=Math.max(0,Math.min(1,(progress-.25)/.5))
- const turn=u*u*(3-2*u)
- runner.style.left=(5+76*progress)+'%'
- runner.style.top='calc('+(65*(1-turn))+'% + '+(14*(2*turn-1))+'px)'
- runner.style.transform='rotate('+180*turn+'deg)'
- $('.lane img').style.opacity=progress>.84?0:1
-}
-function tick(t){
- raf=0
- if(paused)return
- const dt=previous?Math.min(40,t-previous):16
- previous=t
- const delta=target-progress
- progress+=Math.sign(delta)*Math.min(Math.abs(delta)*(1-Math.exp(-dt/160)),dt/2100)
- if(Math.abs(delta)<.001)progress=target
- if(Math.abs(delta)>.008&&t-stepTime>195){
-  step=(step+1)%10;stepTime=t;draw(runner,picked,20+step)
+function walk(t){
+ if(!motion.matches && t-stamp>=160){
+  stamp=t
+  if(heroVisible){phase=(phase+1)%10;draw(hero,picked,20+phase)}
+  if(t<walkingUntil||runnerStep){
+   runnerStep=t<walkingUntil?(runnerStep+1)%10:0
+   draw(runner,picked,20+runnerStep)
+  }
  }
- renderLane()
- if(progress!==target)raf=requestAnimationFrame(tick)
- else{previous=0;step=0;draw(runner,picked,20)}
+ requestAnimationFrame(walk)
 }
+new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting}).observe(hero)
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>v*v*(3-2*v)
 function scrollScene(){
- if(paused)return
- const box=$('#track').getBoundingClientRect()
- target=Math.min(1,Math.max(0,(innerHeight*.26-box.top)/(box.height-innerHeight*.46)))
- if(box.bottom<0||box.top>innerHeight){progress=target;renderLane()}
- else if(!raf)raf=requestAnimationFrame(tick)
+ if(motion.matches)return
+ const box=track.getBoundingClientRect(),height=lane.offsetHeight
+ const pct=clamp((innerHeight*.26-box.top)/Math.max(1,box.height-height))
+ const next=clamp(pct/.78)
+ if(next!==progress&&next>0&&next<1)walkingUntil=performance.now()+165
+ progress=next
+ const turn=ease(clamp((progress-.22)/.51))
+ const x=10+64*progress
+ const y=height*.5+(1-2*turn)*(height*.5-14-runner.offsetHeight*.5)
+ runner.style.left=x+'%'
+ runner.style.top=y+'px'
+ runner.style.transform='rotate('+turn*180+'deg)'
+ lane.querySelector('img').style.top=(14+runner.offsetHeight*.5)+'px'
+ lane.classList.toggle('caught',progress>=.97)
 }
-function motionLabel(){
- const ar=document.documentElement.lang==='ar'
- const label=paused?(ar?'تشغيل الحركة':'Resume motion'):(ar?'إيقاف الحركة':'Pause motion')
- const control=$('#motion')
- control.title=label;control.setAttribute('aria-label',label)
- control.firstElementChild.textContent=paused?'▶':'Ⅱ'
+function subtitles(){
+ if(clip.textTracks.length)clip.textTracks[0].mode=document.documentElement.lang==='ar'?'showing':'disabled'
 }
-function applyMotion(){
- document.documentElement.classList.toggle('paused',paused)
- motionLabel()
- if(!paused)scrollScene()
-}
-$('#motion').onclick=()=>{
- paused=!paused
- try{localStorage.setItem('gf-pause',paused?'yes':'no')}catch{}
- applyMotion()
-}
-motion.onchange=()=>{paused=motion.matches;applyMotion()}
-addEventListener('scroll',scrollScene,{passive:true});addEventListener('resize',scrollScene)
-addEventListener('load',()=>{stills();renderLane();applyMotion()})
+addEventListener('scroll',scrollScene,{passive:true})
+addEventListener('resize',scrollScene)
+addEventListener('load',()=>{stills();scrollScene();subtitles()})
+motion.onchange=()=>{stills();scrollScene()}
 for(const img of Object.values(sheets))img.addEventListener('load',stills)
-applyMotion()
+requestAnimationFrame(walk)
+scrollScene()
 for(const [color,hex,ar] of [['blue','#428aff','أزرق'],['white','#fff','أبيض'],['yellow','#ffcf3e','أصفر'],['red','#ff5268','أحمر']]){
 const btn=document.createElement('button');btn.className='dot';btn.style.setProperty('--c',hex);btn.setAttribute('aria-label',color+' / '+ar);btn.setAttribute('aria-pressed',color==='blue');btn.onclick=()=>{document.querySelectorAll('.dot').forEach(x=>x.setAttribute('aria-pressed',x===btn));picked=color;stills()};$('#colors').append(btn)}
 $('#flip').onclick=()=>$('.orbit').classList.toggle('up')
 onkeydown=e=>{if(e.code==='KeyS'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)$('#flip').click()}
 if(window.releaseBase){for(const [id,name] of [['win','Windows'],['mac','macOS']]){const a=$('#'+id);a.className='cta';a.href=window.releaseBase+'GravityFlip-'+name+'.zip'}$('#status').textContent='Extract the entire ZIP before launching GravityFlip. Keep the models folder in place. The Mac build is unsigned.';$('#status').dataset.ar='فك ضغط الملف بالكامل قبل تشغيل اللعبة واترك مجلد النماذج في مكانه. نسخة ماك غير موقّعة.'}
 function language(ar){document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(x=>{x.dataset.en??=x.textContent;x.textContent=ar?x.dataset.ar:x.dataset.en})}
-$('#lang').onclick=()=>{language(document.documentElement.lang==='en');motionLabel()};language(navigator.language.startsWith('ar'));motionLabel()
+$('#lang').onclick=()=>{language(document.documentElement.lang==='en');subtitles()};language(navigator.language.startsWith('ar'));subtitles()
 </script></html>
