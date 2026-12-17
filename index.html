@@ -18,11 +18,32 @@ b,small{color:#82f8a8}.cta,button:hover{background:#82f8a8}button,.cta{border-ra
 .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}.crew canvas{width:65%;display:block;margin:auto}.crew div{border-bottom:3px solid #84f7ad;padding-bottom:20px;font-weight:bold}
 @media(max-width:760px){h1{font-size:15vw}.crew{grid-template-columns:1fr 1fr}nav a[href="#demo"]{display:block}header{gap:10px}strong{font-size:13px}nav{gap:9px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#track{display:none}}
+
+html{scroll-padding-top:88px}
+header{position:sticky;top:0;z-index:50;max-width:none;background:#0e202df5;backdrop-filter:blur(14px);border-bottom:1px solid #97c6df42;padding:14px max(5vw,calc((100vw - 1400px)/2));flex-wrap:nowrap;gap:12px}
+.brand{font-size:clamp(12px,1.1vw,18px);white-space:nowrap}
+nav{flex-wrap:nowrap;gap:clamp(12px,1.8vw,30px)}
+nav a{display:inline-block;white-space:nowrap}
+nav a[href="#get"]{color:#82f8a8}
+#lang{padding:7px 16px;white-space:nowrap}
+#suit{width:53%;max-width:320px;height:auto;image-rendering:pixelated;transform:rotate(8deg)}
+.up #suit{transform:rotate(188deg)}
+.orbit{max-width:610px;margin-inline:auto}
+video{max-height:72svh;object-fit:contain;background:#09141d}
+@media(max-width:980px){
+ html{scroll-padding-top:104px}
+ header{flex-direction:column;gap:6px;padding:9px 3vw}
+ nav{justify-content:center;gap:clamp(8px,3vw,24px);width:100%;font-size:clamp(12px,2.8vw,16px)}
+ nav a{display:inline-block}
+ #lang{padding:5px 10px}
+}
+@media(max-width:420px){nav{gap:0;justify-content:space-between;font-size:clamp(10px,3vw,13px)}#lang{padding:5px 6px}}
+@media(max-height:480px){header .brand{display:none}header{padding:6px 3vw}html{scroll-padding-top:60px}}
 </style>
-<main><header><strong dir="ltr">↑ GRAVITY FLIP ↓ &nbsp; / &nbsp; GROUP 2</strong><nav><a href="#demo" data-ar="شاهد اللعبة">Gameplay</a><a href="#team" data-ar="الفريق">Team</a><a href="#guide" data-ar="طريقة اللعب">How to play</a><a href="#get" data-ar="التحميل">Downloads</a><button id="lang" data-ar="English">العربية</button></nav></header>
+<body id="top"><header><a class="brand" href="#top"><strong dir="ltr">↑ GRAVITY FLIP ↓ &nbsp; / &nbsp; GROUP 2</strong></a><nav><a href="#demo" data-ar="شاهد اللعبة">Gameplay</a><a href="#guide" data-ar="طريقة اللعب">How to play</a><a href="#team" data-ar="الفريق">Team</a><a href="#get" data-ar="التحميل">Downloads</a><button id="lang" data-ar="English">العربية</button></nav></header><main>
 <section class="hero"><div><small data-ar="لعبة منصات فضائية • ٣ مراحل">SPACE PLATFORMER &nbsp; / &nbsp; 03 LEVELS</small><h1>GRAVITY<br><b>FLIP</b></h1><p data-ar="اقلب الجاذبية وامشِ على السقف. اجمع الكائنات الفضائية وتفادَ الأشواك حتى تصل إلى السهم الأخضر.">Walk on the ceiling. Scoop up aliens. Dodge the spikes and make it to the green arrow with a heart to spare.</p><div class="row"><a class="cta" href="#get" data-ar="تحميل اللعبة ↓">Download game ↓</a><button id="flip" data-ar="اقلب الجاذبية ↕ S">Flip gravity ↕ S</button></div></div>
-<div class="stage"><div class="orbit"><canvas id="suit" width="150" height="208"></canvas><img class="alien" src="alien_head_icon.png" alt=""><img class="alien other" src="alien_head_icon.png" alt=""></div><div class="row" id="colors"><span data-ar="اختر بدلتك">Pick your suit</span></div></div></section></main>
-<section id="demo"><small data-ar="مشاهد حقيقية من المرحلة الأولى">LEVEL 01 / GAMEPLAY</small><h2 data-ar="شاهد الجاذبية تنقلب">See the flip in action.</h2><video controls playsinline muted loop preload="metadata" poster="poster.jpg" src="GravityFlip.webm"></video><p data-ar="اقفز فوق الأشواك، ثم اقلب الجاذبية من المنصة المخططة.">Jump over the spikes, then flip from the striped platform.</p></section>
+<div class="stage"><div class="orbit"><canvas id="suit" width="600" height="832"></canvas><img class="alien" src="alien_head_icon.png" alt=""><img class="alien other" src="alien_head_icon.png" alt=""></div><div class="row" id="colors"><span data-ar="اختر بدلتك">Pick your suit</span></div></div></section></main>
+<section id="demo"><small data-ar="لقطات من اللعبة • فردي وسباق ثنائي">GAMEPLAY / SOLO + MULTIPLAYER</small><h2 data-ar="شاهد السباق حتى النهاية">Race to the finish.</h2><video controls playsinline muted loop preload="metadata" poster="race.jpg" src="GravityFlip.mp4"></video><p data-ar="اجمع الكائنات الفضائية واقلب الجاذبية لتتفادى الأشواك والسائل الأخضر. من سيفوز بالجولة؟">Collect aliens and flip gravity to dodge spikes and green liquid. Who wins the two-player race?</p></section>
 <div id="track" aria-hidden="true"><div class="lane"><span data-ar="مرّر لقلب الجاذبية">SCROLL TO FLIP</span><canvas width="150" height="208"></canvas><img src="alien_head_icon.png" alt=""></div></div><section id="guide"><small data-ar="٠١ / التدريب">01 / TRAINING</small><h2 data-ar="السقف تحت قدميك">The ceiling is your floor.</h2>
 <article><div dir="ltr"><kbd>A</kbd><kbd>D</kbd> <span data-ar="الحركة">Move</span><br><kbd>W</kbd> / <kbd>Space</kbd> <span data-ar="القفز">Jump</span><br><kbd>S</kbd> <span data-ar="قلب الجاذبية">Flip gravity</span><br><kbd>Esc</kbd> <span data-ar="إيقاف مؤقت">Pause</span></div><p data-ar="يمكنك قلب الجاذبية فقط عند الوقوف على الأرض أو السقف. تأكد من مكان هبوطك واحذر السائل الأخضر والمنصات التي تختفي.">Flip only when your boots touch the floor or ceiling. Check your landing first. Watch for green liquid and platforms that disappear.</p></article>
 <article><img src="alien_head_icon.png" alt=""><p data-ar="ابدأ كل مرحلة بثلاثة قلوب. افتح المراحل بالتتابع وسيُحفظ تقدّمك تلقائيًا. للسباق، افتح نافذتين على الجهاز نفسه وأنشئ غرفة في الأولى وأدخل رمزها في الثانية.">Start each level with three hearts. Clear all three in order, with unlocks saved automatically. To race, run two windows on the same computer. Host in one and enter the room code in the other.</p></article>
@@ -39,7 +60,10 @@ const runner=$('.lane canvas')
 function draw(canvas,color,i){
  const im=sheets[color];if(!im.complete||!im.naturalWidth)return
  const [x,y,w,h]=frames[color][i],ctx=canvas.getContext('2d')
- ctx.clearRect(0,0,150,208);ctx.drawImage(im,x,y,w,h,(150-w)/2,208-h,w,h)
+ const scale=canvas.width/150
+ ctx.setTransform(scale,0,0,scale,0,0)
+ ctx.imageSmoothingEnabled=false
+ ctx.clearRect(0,0,150,208);ctx.drawImage(im,x,y,w,h,Math.round((150-w)/2),208-h,w,h)
 }
 function animate(t){
  if(t-last>90||!last){
