@@ -64,16 +64,54 @@ video::cue{background:#0b1f2ded;color:white;font-family:Arial,sans-serif;font-we
 .lane span{font-size:clamp(18px,4vw,54px)}
 .lane .reward:lang(ar),.lane .prompt:lang(ar){font-family:Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){#track{display:none}}
+
+nav a[href="#astro"]{color:#8aeaff}
+#astro{background:radial-gradient(ellipse at 80% 45%,#20516a88,transparent 62%);padding-top:6vw;padding-bottom:5vw}
+.aiGrid{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:4vw}
+.aiGrid>*{min-width:0}
+#astro h2{margin:12px 0;font-size:clamp(40px,5.2vw,82px)}
+#astro p{font-size:clamp(17px,1.35vw,21px);line-height:1.6}
+.aiScreen{width:100%;border:2px solid #628797;border-radius:16px;display:block;box-shadow:0 24px 48px #060e1580}
+#astro figure{margin:0}
+#astro figcaption,.fine{font-size:14px;color:#bcd1dc;line-height:1.6;margin-top:14px}
+#astro .label{display:flex;align-items:center;gap:12px;color:#8aeaff}
+.label img{width:56px;height:53px;object-fit:contain}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:42px}
+.steps details{border-top:2px solid #69e1be;padding:16px 0}
+.steps summary,#get summary{cursor:pointer;font-weight:700;color:#a2ffca}
+.steps details p{font-size:17px!important}
+.chapters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.chapters button{font-size:15px;padding:9px 15px}
+.chapters button.active{color:#10232b;background:#8aeaff}
+#get details{margin:20px auto;max-width:700px;text-align:start;padding:18px;border:1px solid #648596;border-radius:12px}
+#get details p{font-size:16px;max-width:none}
+#get details a{color:#9feeff;text-decoration:underline}
+@media(max-width:900px){.aiGrid,.steps{grid-template-columns:1fr}.steps{gap:0;margin-top:22px}#astro p{max-width:none}#astro{padding-top:42px}.aiGrid{gap:28px}}
+@media(max-width:560px){nav{gap:0;justify-content:space-between;font-size:clamp(10px,2.85vw,14px)}#lang{padding:5px 6px}.chapters button{font-size:13px;padding:7px 9px}}
 </style>
-<body id="top"><header><a class="brand" href="#top"><strong dir="ltr">↑ GRAVITY FLIP ↓ &nbsp; / &nbsp; GROUP 2</strong></a><nav><a href="#demo" data-ar="شاهد اللعبة">Gameplay</a><a href="#guide" data-ar="طريقة اللعب">How to play</a><a href="#team" data-ar="الفريق">Team</a><a href="#get" data-ar="التحميل">Downloads</a><button id="lang" data-ar="English">العربية</button></nav></header><main>
+<body id="top"><header><a class="brand" href="#top"><strong dir="ltr">↑ GRAVITY FLIP ↓ &nbsp; / &nbsp; GROUP 2</strong></a><nav><a href="#astro" data-ar="أسترو">Astro AI</a><a href="#demo" data-ar="شاهد اللعبة">Gameplay</a><a href="#guide" data-ar="طريقة اللعب">How to play</a><a href="#team" data-ar="الفريق">Team</a><a href="#get" data-ar="التحميل">Downloads</a><button id="lang" data-ar="English">العربية</button></nav></header><main>
 <section class="hero"><div><small data-ar="لعبة منصات فضائية • ٣ مراحل">SPACE PLATFORMER &nbsp; / &nbsp; 03 LEVELS</small><h1>GRAVITY<br><b>FLIP</b></h1><p data-ar="اقلب الجاذبية وامشِ على السقف. اجمع الكائنات الفضائية وتفادَ الأشواك حتى تصل إلى السهم الأخضر.">Walk on the ceiling. Scoop up aliens. Dodge the spikes and make it to the green arrow with a heart to spare.</p><div class="row"><a class="cta" href="#get" data-ar="تحميل اللعبة ↓">Download game ↓</a><button id="flip" data-ar="اقلب الجاذبية ↕ S">Flip gravity ↕ S</button></div></div>
 <div class="stage"><div class="orbit"><canvas id="suit" width="600" height="832"></canvas><img class="alien" src="alien_head_icon.png" alt=""><img class="alien other" src="alien_head_icon.png" alt=""></div><div class="row" id="colors"><span data-ar="اختر بدلتك">Pick your suit</span></div></div></section></main>
-<section id="demo"><small data-ar="لقطات من اللعبة • فردي وسباق ثنائي">GAMEPLAY / SOLO + MULTIPLAYER</small><h2 data-ar="شاهد السباق حتى النهاية">Race to the finish.</h2><video controls playsinline muted loop preload="metadata" poster="reel-cover.jpg" src="GravityFlip-Reel.mp4"><track kind="subtitles" srclang="ar" label="العربية" src="demo-ar.vtt"></video><p data-ar="اجمع الكائنات الفضائية واقلب الجاذبية لتتفادى الأشواك والسائل الأخضر. من سيفوز بالجولة؟">Collect aliens and flip gravity to dodge spikes and green liquid. Who wins the two-player race?</p></section>
+<section id="astro"><div class="aiGrid"><div>
+<small class="label"><img src="robot.png" alt=""><span data-ar="مساعد الذكاء الاصطناعي داخل اللعبة">IN-GAME AI ASSISTANT</span></small>
+<h2 data-ar="تعرّف على أسترو">Meet Astro</h2>
+<p data-ar="هل يمكنك قلب الجاذبية وأنت في الهواء؟ افتح أيقونة الروبوت داخل المرحلة واكتب سؤالك بالإنجليزية. يبحث أسترو في قواعد اللعبة ويعطيك تلميحًا على جهازك.">Can you flip gravity in midair? Open the robot icon during a level and type a question in English. Astro searches the game rules and generates a hint on your computer.</p>
+<button class="cta" data-time="4.67" data-ar="شاهد أسترو في اللعبة ▶">Watch Astro in action ▶</button>
+<p class="fine" data-ar="تتوقف اللعبة مؤقتًا عند فتح المحادثة في اللعب الفردي. يستمر السباق في اللعب الثنائي.">Chat pauses solo play. In a two-player race, the clock keeps running.</p></div>
+<figure><img class="aiScreen" src="astro-chat.png" alt="Astro answering a question about the S key in Gravity Flip"><figcaption data-ar="لقطة حقيقية من اللعبة. سألنا أسترو عن قلب الجاذبية فأشار إلى مفتاح S.">Captured in the game. We asked how to flip gravity and Astro suggested the S key.</figcaption></figure></div>
+<div class="steps">
+<details><summary data-ar="١  ·  فهم السؤال">01 · Understand the question</summary><p data-ar="يحوّل نموذج BGE-M3 السؤال وتعليمات اللعبة إلى متجهات عددية تمثّل المعنى، مما يسمح بمقارنة العبارات حتى لو اختلفت كلماتها.">BGE-M3 turns your question and the game’s instructions into numerical representations called embeddings. This lets Astro compare meanings even when the wording differs.</p></details>
+<details><summary data-ar="٢  ·  البحث عن القاعدة">02 · Find the rule</summary><p data-ar="يقارن أسترو السؤال بستين معلومة باستخدام تشابه جيب التمام ويختار حتى ثلاث نتائج ذات صلة. مثلًا، يمكنك قلب الجاذبية عند ملامسة الأرض أو السقف فقط.">Astro uses cosine similarity to search 60 game notes and select up to three relevant matches. One rule says your boots must touch the floor or ceiling before you flip.</p></details>
+<details><summary data-ar="٣  ·  توليد التلميح">03 · Generate a hint</summary><p data-ar="يستخدم نموذج Qwen2.5 المحلي المعلومات المسترجعة لصياغة إجابة قصيرة. تُعرف هذه الطريقة بالتوليد المعزز بالاسترجاع. قد يخطئ أسترو أو يعجز عن الإجابة.">The local Qwen2.5 model uses those notes to write a short reply. This is retrieval-augmented generation (RAG). Astro can miss a rule or give an imperfect answer.</p></details>
+</div></section><section id="demo"><small data-ar="لقطات من اللعبة • فردي وسباق ثنائي">GAMEPLAY / SOLO + MULTIPLAYER</small><h2 data-ar="شاهد السباق حتى النهاية">Race to the finish.</h2><video controls playsinline muted loop preload="metadata" poster="astro-cover.jpg" src="GravityFlip-Astro.mp4"><track kind="subtitles" srclang="ar" label="العربية" src="astro-ar.vtt"></video><div class="chapters"><button data-time="0" data-ar="البداية">00:00 · Start</button><button data-time="4.67" data-ar="أسترو">00:05 · Astro AI</button><button data-time="16.59" data-ar="قلب الجاذبية">00:17 · Flip</button><button data-time="20.17" data-ar="المخاطر">00:20 · Hazards</button><button data-time="29.49" data-ar="السباق الثنائي">00:29 · Race</button></div><div class="fine" data-ar="لقطات من اللعبة مع اختصار وقت انتظار رد أسترو.">Recorded gameplay. Astro’s response time has been shortened in the edit.</div><p data-ar="اجمع الكائنات الفضائية واقلب الجاذبية لتتفادى الأشواك والسائل الأخضر. من سيفوز بالجولة؟">Collect aliens and flip gravity to dodge spikes and green liquid. Who wins the two-player race?</p></section>
 <div id="track" aria-hidden="true"><div class="lane"><span class="reward" data-ar="جمعت كائنًا فضائيًا!">ALIEN +1</span><span class="prompt" data-ar="مرّر لقلب الجاذبية">SCROLL TO FLIP</span><canvas width="150" height="208"></canvas><img src="alien_head_icon.png" alt=""></div></div><section id="guide"><small data-ar="٠١ / التدريب">01 / TRAINING</small><h2 data-ar="السقف تحت قدميك">The ceiling is your floor.</h2>
 <article><div dir="ltr"><kbd>A</kbd><kbd>D</kbd> <span data-ar="الحركة">Move</span><br><kbd>W</kbd> / <kbd>Space</kbd> <span data-ar="القفز">Jump</span><br><kbd>S</kbd> <span data-ar="قلب الجاذبية">Flip gravity</span><br><kbd>Esc</kbd> <span data-ar="إيقاف مؤقت">Pause</span></div><p data-ar="يمكنك قلب الجاذبية فقط عند الوقوف على الأرض أو السقف. تأكد من مكان هبوطك واحذر السائل الأخضر والمنصات التي تختفي.">Flip only when your boots touch the floor or ceiling. Check your landing first. Watch for green liquid and platforms that disappear.</p></article>
 <article><img src="alien_head_icon.png" alt=""><p data-ar="ابدأ كل مرحلة بثلاثة قلوب. افتح المراحل بالتتابع وسيُحفظ تقدّمك تلقائيًا. للسباق، افتح نافذتين على الجهاز نفسه وأنشئ غرفة في الأولى وأدخل رمزها في الثانية.">Start each level with three hearts. Clear all three in order, with unlocks saved automatically. To race, run two windows on the same computer. Host in one and enter the room code in the other.</p></article>
 <article><img src="robot.png" alt=""><p data-ar="تحتاج إلى تلميح؟ اضغط زر الذكاء الاصطناعي واسأل أسترو بالإنجليزية. يعمل المساعد النصي محليًا. يتطلب الإدخال الصوتي إعدادًا منفصلًا على ويندوز.">Stuck? Tap AI and ask Astro in English. Text hints run locally. Voice input requires separate setup on Windows.</p></article></section>
-<section id="team"><small data-ar="الذكاء الاصطناعي في الألعاب • المجموعة الثانية">AI IN GAMES / GROUP 2</small><h2 data-ar="فريق اللعبة">Meet the crew</h2><div class="crew" dir="ltr"><div><canvas width="150" height="208" data-color="blue"></canvas>Jaber Alawna</div><div><canvas width="150" height="208" data-color="white"></canvas>Beesan Jian</div><div><canvas width="150" height="208" data-color="red"></canvas>Wijdan Dela</div><div><canvas width="150" height="208" data-color="yellow"></canvas>Mohammad Dwikat</div></div></section><section id="get"><small data-ar="٠٢ / التحميل">02 / DOWNLOADS</small><h2 data-ar="اختر نظامك">Choose your platform</h2><div class="row" dir="ltr"><a id="win">Windows x64</a><a id="mac">macOS</a></div><p id="status" data-ar="النسختان قيد التجهيز. التحميل غير متاح حاليًا.">Builds in preparation. Downloads are currently unavailable.</p></section>
+<section id="team"><small data-ar="الذكاء الاصطناعي في الألعاب • المجموعة الثانية">AI IN GAMES / GROUP 2</small><h2 data-ar="فريق اللعبة">Meet the crew</h2><div class="crew" dir="ltr"><div><canvas width="150" height="208" data-color="blue"></canvas>Jaber Alawna</div><div><canvas width="150" height="208" data-color="white"></canvas>Beesan Jian</div><div><canvas width="150" height="208" data-color="red"></canvas>Wijdan Dela</div><div><canvas width="150" height="208" data-color="yellow"></canvas>Mohammad Dwikat</div></div></section><section id="get"><small data-ar="٠٢ / التحميل">02 / DOWNLOADS</small><h2 data-ar="اختر نظامك">Choose your platform</h2><div class="row" dir="ltr"><a id="win">Windows x64</a><a id="mac">macOS · 1.0.1</a></div><p id="status" data-ar="النسختان قيد التجهيز. التحميل غير متاح حاليًا.">Builds in preparation. Downloads are currently unavailable.</p><details><summary data-ar="تشغيل نسخة ماك التجريبية">Opening the Mac test build</summary>
+<p data-ar="تعمل هذه النسخة التجريبية بمعماريتَي Intel وApple Silicon. فكّ ضغط الملف مرة واحدة إذا لزم الأمر. انقل تطبيق Gravity Flip إلى مجلد التطبيقات. استخدم الكتابة للتحدث مع أسترو على ماك.">For Intel and Apple Silicon. Extract the ZIP once if needed. If you already see Gravity Flip.app, move it to Applications. Use text chat on Mac.</p>
+<p data-ar="هذه نسخة موقعة محليًا ولم توثّقها Apple. إذا ظهر تحذير بأن التطبيق تالف، توقف وأبلغ الفريق بنص الرسالة ونوع المعالج وإصدار النظام.">This test build is ad-hoc signed and has not been notarized by Apple. If macOS reports damage, stop and share the warning, macOS version and chip with the team.</p>
+<a href="https://support.apple.com/en-us/102445" data-ar="إرشادات Apple">Apple guidance</a> · <a href="https://github.com/Jaber-Allawnah/gravity-flip-downloads/releases/tag/v1.0.1-mac" data-ar="تفاصيل النسخة">Release details</a></details></section>
 <footer dir="ltr">GRAVITY FLIP &nbsp; ✦ &nbsp; AI IN GAMES · GROUP 2 &nbsp; / &nbsp; <a href="https://godotengine.org/license/">Godot Engine</a></footer>
 <script src="release.js"></script><script>
 const $=s=>document.querySelector(s)
@@ -140,7 +178,20 @@ for(const [color,hex,ar] of [['blue','#428aff','أزرق'],['white','#fff','أب
 const btn=document.createElement('button');btn.className='dot';btn.style.setProperty('--c',hex);btn.setAttribute('aria-label',color+' / '+ar);btn.setAttribute('aria-pressed',color==='blue');btn.onclick=()=>{document.querySelectorAll('.dot').forEach(x=>x.setAttribute('aria-pressed',x===btn));picked=color;stills()};$('#colors').append(btn)}
 $('#flip').onclick=()=>$('.orbit').classList.toggle('up')
 onkeydown=e=>{if(e.code==='KeyS'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)$('#flip').click()}
-if(window.releaseBase){for(const [id,name] of [['win','Windows'],['mac','macOS']]){const a=$('#'+id);a.className='cta';a.href=window.releaseBase+'GravityFlip-'+name+'.zip'}$('#status').textContent='Extract the entire ZIP before launching GravityFlip. Keep the models folder in place. The Mac build is unsigned.';$('#status').dataset.ar='فك ضغط الملف بالكامل قبل تشغيل اللعبة واترك مجلد النماذج في مكانه. نسخة ماك غير موقّعة.'}
+if(window.releaseBase){
+ $('#win').className=$('#mac').className='cta'
+ $('#win').href=window.releaseBase+'GravityFlip-Windows.zip'
+ $('#mac').href=(location.protocol==='file:'?'../build/':'https://github.com/Jaber-Allawnah/gravity-flip-downloads/releases/download/v1.0.1-mac/')+'GravityFlip-Mac-1.0.1.zip'
+ $('#status').textContent='Extract the full ZIP. Windows includes the models folder. The Mac test build is awaiting device verification.'
+ $('#status').dataset.ar='فك ضغط الملف بالكامل واحتفظ بمجلد النماذج على ويندوز. نسخة ماك التجريبية بانتظار الاختبار على جهاز ماك.'
+}
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{
+ clip.currentTime=Number(b.dataset.time)
+ clip.scrollIntoView({block:'center'})
+ clip.play().catch(()=>clip.focus())
+})
+const chapters=[...document.querySelectorAll('.chapters button')]
+clip.addEventListener('timeupdate',()=>chapters.forEach((b,i)=>b.classList.toggle('active',clip.currentTime>=+b.dataset.time&&(!chapters[i+1]||clip.currentTime<+chapters[i+1].dataset.time))))
 function language(ar){document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(x=>{x.dataset.en??=x.textContent;x.textContent=ar?x.dataset.ar:x.dataset.en})}
 $('#lang').onclick=()=>{language(document.documentElement.lang==='en');subtitles()};language(navigator.language.startsWith('ar'));subtitles()
 </script></html>
