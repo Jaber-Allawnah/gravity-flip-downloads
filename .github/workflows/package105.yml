@@ -1,0 +1,117 @@
+name: Package Astro 1.0.5
+on:
+  push:
+    paths: ['.github/workflows/package105.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-2022]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile standalone whisper-cli
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 -b v1.7.6 https://github.com/ggml-org/whisper.cpp.git src
+          cd src
+          mkdir ../voice
+          cp LICENSE ../voice/whisper-LICENSE.txt
+          opts=(-DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_TESTS=OFF -DGGML_NATIVE=OFF -DGGML_METAL=OFF -DGGML_OPENMP=OFF -DGGML_BLAS=OFF -DGGML_ACCELERATE=OFF -DGGML_AVX2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_AVX=OFF -DCMAKE_BUILD_TYPE=Release)
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            for arch in arm64 x86_64; do
+              cmake -S . -B "$arch" "${opts[@]}" -DCMAKE_OSX_ARCHITECTURES="$arch" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 -DGGML_CPU_ARM_ARCH=armv8-a
+              cmake --build "$arch" --target whisper-cli -j 3
+            done
+            lipo -create arm64/bin/whisper-cli x86_64/bin/whisper-cli -output ../voice/whisper-cli
+            codesign -fs - ../voice/whisper-cli
+            lipo -info ../voice/whisper-cli
+          else
+            cmake -S . -B build "${opts[@]}" -A x64 -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+            cmake --build build --config Release --target whisper-cli -j 3
+            cp build/bin/Release/whisper-cli.exe ../voice/
+          fi
+          cd ../voice
+          curl -fL --retry 3 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en.bin?download=true' -o tiny.en.bin
+          openssl dgst -sha256 tiny.en.bin | grep 921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f
+          curl -fL https://raw.githubusercontent.com/openai/whisper/main/LICENSE -o model-LICENSE.txt
+          ./whisper-cli -m tiny.en.bin -f ../src/samples/jfk.wav -nt -np -otxt -of ../test
+          grep -i country ../test.txt
+          for f in *; do openssl dgst -sha256 "$f"; done
+      - name: Assemble and verify game
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          openssl dgst -sha256 .github/astro/GravityFlip.pck | grep 6a55d8d3e75fee906681c666d1ffe885495038f0545dcffeb40c0cc751c28301
+          os=Windows
+          digest=ad0388dc8e20f19005ec3fa549451c9837d238316f3ca767b417bb195795314d
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            os=Mac
+            digest=c047c7cd356184f7987691064b43580f36755e5534f3f42f7b6cd473f1eff989
+          fi
+          gh release download v1.0.4 --pattern "GravityFlip-$os-1.0.4.zip" -O base.zip
+          openssl dgst -sha256 base.zip | grep "$digest"
+          mkdir game
+          unzip -q base.zip -d game
+          out="GravityFlip-$os-1.0.5.zip"
+          if [[ "$os" == Mac ]]; then
+            app="game/Gravity Flip.app"
+            cp .github/astro/GravityFlip.pck "$app/Contents/Resources/Gravity Flip.pck"
+            cp -R voice "$app/Contents/Resources/"
+            cli="$app/Contents/Resources/voice/whisper-cli"
+            chmod +x "$cli" "$app/Contents/MacOS/Gravity Flip"
+            lipo "$cli" -verify_arch arm64 x86_64
+            codesign --verify --strict "$cli"
+            plist="$app/Contents/Info.plist"
+            plutil -replace CFBundleVersion -string 1.0.5 "$plist"
+            plutil -replace CFBundleShortVersionString -string 1.0.5 "$plist"
+            plutil -replace NSMicrophoneUsageDescription -string "Astro transcribes your spoken question on this Mac when you press Speak." "$plist"
+            plutil -extract NSMicrophoneUsageDescription raw "$plist"
+            echo '<plist version="1.0"><dict><key>com.apple.security.device.audio-input</key><true/></dict></plist>' > ent.plist
+            for f in "$app"/Contents/Frameworks/*.dylib; do codesign -fs - "$f"; done
+            codesign --force --sign - --entitlements ent.plist "$app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            "$cli" -m "$app/Contents/Resources/voice/tiny.en.bin" -f src/samples/jfk.wav -nt -np -otxt -of check
+            grep -i country check.txt
+            ditto -c -k --keepParent "$app" "$out"
+          else
+            cp .github/astro/GravityFlip.pck game/GravityFlip.pck
+            cp -R voice game/
+            game/voice/whisper-cli.exe -m game/voice/tiny.en.bin -f src/samples/jfk.wav -nt -np -otxt -of check
+            grep -i country check.txt
+            (cd game && 7z a -tzip -mx=1 "../$out" GravityFlip.exe GravityFlip.pck *.dll models voice NobodyWho-LICENSE.txt)
+          fi
+          unzip -tq "$out"
+          openssl dgst -sha256 "$out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-${{ runner.os }}
+          path: GravityFlip-*-1.0.5.zip
+          compression-level: 0
+          retention-days: 2
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: game-*
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -e
+          sha256sum GravityFlip-*-1.0.5.zip
+          gh release create v1.0.5 --target "$GITHUB_SHA" --prerelease --title "Gravity Flip 1.0.5 · Offline voice" --notes "Press Speak, ask in English, then press Stop. Whisper transcribes locally. Qwen and BGE handle game questions, with Astro Lite available on timeout or startup failure. Group 2 replies are preserved. Enable microphone access and an English system voice. Mac requires macOS 12 or newer for speech. Ad-hoc signed without Apple notarization. Live microphone testing is still needed." GravityFlip-Windows-1.0.5.zip GravityFlip-Mac-1.0.5.zip
+
