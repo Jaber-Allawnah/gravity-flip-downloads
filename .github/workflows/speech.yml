@@ -1,0 +1,52 @@
+name: Build offline speech
+on:
+  push:
+    paths: ['.github/workflows/speech.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Compile standalone whisper-cli
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 -b v1.7.6 https://github.com/ggml-org/whisper.cpp.git src
+          cd src
+          mkdir ../voice
+          cp LICENSE ../voice/whisper-LICENSE.txt
+          opts=(-DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_TESTS=OFF -DGGML_NATIVE=OFF -DGGML_METAL=OFF -DGGML_OPENMP=OFF -DGGML_BLAS=OFF -DGGML_ACCELERATE=OFF -DGGML_AVX2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_AVX=OFF -DCMAKE_BUILD_TYPE=Release)
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            for arch in arm64 x86_64; do
+              cmake -S . -B "$arch" "${opts[@]}" -DCMAKE_OSX_ARCHITECTURES="$arch" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 -DGGML_CPU_ARM_ARCH=armv8-a
+              cmake --build "$arch" --target whisper-cli -j 3
+            done
+            lipo -create arm64/bin/whisper-cli x86_64/bin/whisper-cli -output ../voice/whisper-cli
+            codesign -fs - ../voice/whisper-cli
+            lipo -info ../voice/whisper-cli
+          else
+            cmake -S . -B build "${opts[@]}" -A x64 -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+            cmake --build build --config Release --target whisper-cli -j 3
+            cp build/bin/Release/whisper-cli.exe ../voice/
+          fi
+          cd ../voice
+          curl -fL --retry 3 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en.bin?download=true' -o tiny.en.bin
+          openssl dgst -sha256 tiny.en.bin | grep 921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f
+          curl -fL https://raw.githubusercontent.com/openai/whisper/main/LICENSE -o model-LICENSE.txt
+          ./whisper-cli -m tiny.en.bin -f ../src/samples/jfk.wav -nt -np -otxt -of ../test
+          grep -i country ../test.txt
+          for f in *; do openssl dgst -sha256 "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ runner.os }}
+          path: voice/
+          retention-days: 3
+
