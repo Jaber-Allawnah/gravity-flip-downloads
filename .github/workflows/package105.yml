@@ -60,7 +60,7 @@ jobs:
           gh release download v1.0.4 --pattern "GravityFlip-$os-1.0.4.zip" -O base.zip
           openssl dgst -sha256 base.zip | grep "$digest"
           mkdir game
-          unzip -q base.zip -d game
+          if [[ "$os" == Mac ]]; then unzip -q base.zip -d game; else python -m zipfile -e base.zip game; fi
           out="GravityFlip-$os-1.0.5.zip"
           if [[ "$os" == Mac ]]; then
             app="game/Gravity Flip.app"
@@ -87,9 +87,9 @@ jobs:
             cp -R voice game/
             game/voice/whisper-cli.exe -m game/voice/tiny.en.bin -f src/samples/jfk.wav -nt -np -otxt -of check
             grep -i country check.txt
-            (cd game && 7z a -tzip -mx=1 "../$out" GravityFlip.exe GravityFlip.pck *.dll models voice NobodyWho-LICENSE.txt)
+            python -m zipfile -c "$out" game/GravityFlip.exe game/GravityFlip.pck game/*.dll game/models game/voice game/NobodyWho-LICENSE.txt
           fi
-          unzip -tq "$out"
+          if [[ "$os" == Mac ]]; then unzip -tq "$out"; else python -c "import zipfile,sys; assert zipfile.ZipFile(sys.argv[1]).testzip() is None" "$out"; fi
           openssl dgst -sha256 "$out"
       - uses: actions/upload-artifact@v4
         with:
